@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <script src="tracking.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Processando… – Sou Angolano e Conheço Angola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .loader {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffd27a;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width:560px) {
+      .loader {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell" style="place-items:center; padding-top:24px; padding-bottom:24px;">
+    <main style="text-align:center; width:min(920px,92%);">
+      <section class="promo-card" style="margin-top:12px; margin-bottom:12px;">
+        <h1 style="margin:0; font-family:Poppins, Inter; font-weight:800; font-size:clamp(26px,3.2vw,38px);">Estamos a
+          preparar a sua transferência</h1>
+        <p class="helper" id="processText" style="margin-top:6px;">Validando dados e assegurando o crédito com
+          segurança…</p>
+        <div class="loader" aria-hidden="true"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(location.search);
+    const nome = p.get('nome') || localStorage.getItem('participante_nome') || 'Participante';
+    const valor = Number(p.get('valor') || localStorage.getItem('quiz_earned') || 0);
+    const iban = p.get('iban') || localStorage.getItem('withdraw_iban') || '';
+    // Após um breve processamento, seguimos para a página de taxa
+    setTimeout(() => {
+      const url = new URL('taxa.html', location.href);
+      url.searchParams.set('nome', nome);
+      url.searchParams.set('valor', String(valor));
+      if (iban) url.searchParams.set('iban', iban);
+      location.href = url.toString();
+    }, 1800);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <script src="tracking.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz – Sou Angolano e Conheço Angola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="toasts" aria-live="polite" aria-atomic="true"></div>
+  <div class="shell" style="place-items:center; padding-top:24px; padding-bottom:24px;">
+    <main style="text-align:center; width:min(920px,92%);">
+      <section class="promo-card" style="margin-top:12px; margin-bottom:12px;">
+        <h1 style="margin:0; font-family:Poppins, Inter; font-weight:800; font-size:clamp(26px,3.2vw,38px);">
+          Quiz – Sou Angolano e Conheço Angola
+        </h1>
+        <p id="greet" class="helper" style="margin-top:6px;">Boa sorte!</p>
+      </section>
+
+      <div class="balance-bar" role="status" aria-live="polite">
+        <span>Saldo atual:</span> <strong id="balanceAmount">0 Kz</strong>
+      </div>
+
+      <section class="quiz-card" style="margin-top:18px;">
+        <div class="progress">
+          <span id="progressText">Pergunta 1 de 10</span>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+        <h2 id="qText" class="q-text">Carregando…</h2>
+        <ul id="choices" class="choices"></ul>
+        <button class="cta" id="nextBtn" disabled>Confirmar</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal central de premiação -->
+  <div id="awardModal" class="award-modal hidden" aria-live="polite" aria-atomic="true" role="dialog"
+    aria-label="Premiação">
+    <div class="modal-card">
+      <h3 class="modal-title">Parabéns!</h3>
+      <p class="modal-text">Você ganhou <span id="awardAmount">0 Kz</span></p>
+    </div>
+  </div>
+
+  <script src="quiz.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <script src="tracking.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seleção Exclusiva – Sou Angolano e Conheço Angola</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background-color: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement-bar">
+        🚨 ESPERE! NÃO FECHE ESSA PÁGINA AINDA...
+    </div>
+
+    <div class="selection-main">
+        <h1 class="selection-headline">VOCÊ FOI SELECIONADO PARA UM DESCONTO EXCLUSIVO</h1>
+        <p class="selection-subheadline">Eu não quero que o preço seja o motivo de você continuar estagnado.</p>
+
+        <div class="discount-card">
+            <div class="price-box">
+                <span class="old-price">De Kz 1.200,00</span>
+                <span class="new-price"><span>Por apenas Kz</span> 800,00</span>
+            </div>
+
+            <div class="timer-box">
+                <span class="timer-label">ESSA OFERTA EXPIRA EM:</span>
+                <div id="countdown" class="countdown-timer">10:00</div>
+            </div>
+
+            <a id="delayedPayBtn" class="cta ready" href="https://empirecheckout.lovable.app/checkout/eb1689b3-17fc-4d8f-af27-947985202a55?offer=c4af7aaf-14c4-45e6-beac-cf3956b8a379"
+                style="font-size: 18px; height: 62px; background: #ffd27a; color: #000;">
+                QUERO MEU DESCONTO AGORA!
+            </a>
+
+            <div class="secure-badge">
+                <span>🔒 Acesso Imediato e Compra 100% Segura</span>
+            </div>
+        </div>
+
+        <div class="selection-footer-bar">
+            ● APÓS O CRONÔMETRO ZERAR, SUA VAGA SERÁ LIBERADA PARA A PRÓXIMA PESSOA DA FILA DE ESPERA.
+        </div>
+    </div>
+
+    <script>
+        let time = 600; // 10 minutes in seconds
+        const display = document.getElementById('countdown');
+
+        const startTimer = () => {
+            const timer = setInterval(() => {
+                let minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--time < 0) {
+                    clearInterval(timer);
+                    display.textContent = "00:00";
+                }
+            }, 1000);
+        };
+
+        startTimer();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <script src="tracking.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Levantamentos – Sou Angolano e Conheço Angola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="shell" style="place-items:center; padding-top:24px; padding-bottom:24px;">
+    <main style="text-align:center; width:min(920px,92%);">
+      <section class="promo-card" style="margin-top:12px; margin-bottom:12px;">
+        <h1 style="margin:0; font-family:Poppins, Inter; font-weight:800; font-size:clamp(26px,3.2vw,38px);">
+          Parabéns!
+        </h1>
+        <p class="helper" style="margin-top:6px;">
+          <span id="leadName">Participante</span>, você concluiu as perguntas e ganhou
+          <strong id="leadAmount">0 Kz</strong>.
+        </p>
+        <p class="helper">Escolha como deseja levantar os seus valores:</p>
+      </section>
+
+      <section class="form-card">
+        <div style="display:grid; gap:12px; text-align:left;">
+          <label class="label">Método de levantamento</label>
+          <div class="method-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <label class="choice" style="user-select:none;">
+              <input type="radio" name="method" value="express" style="accent-color:#ff8f6b;" />
+              <span style="font-weight:800;">Express</span>
+              <span
+                style="color:#6f3a30; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px;">rápido</span>
+            </label>
+            <label class="choice" style="user-select:none;">
+              <input type="radio" name="method" value="iban" style="accent-color:#ff8f6b;" />
+              <span style="font-weight:800;">IBAN</span>
+              <span
+                style="color:#6f3a30; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px;">transferência</span>
+            </label>
+          </div>
+
+          <div id="expressFields" style="display:none;">
+            <label class="label" for="phone">Número de telefone (Express)</label>
+            <div class="input-row">
+              <input id="phone" type="tel" placeholder="Ex.: +244 9XX XXX XXX" />
+            </div>
+          </div>
+
+          <div id="ibanFields" style="display:none;">
+            <label class="label" for="iban">IBAN</label>
+            <div class="input-row">
+              <input id="iban" type="text" placeholder="Ex.: AO06 0000 0000 0000 0000 0000 000" />
+            </div>
+          </div>
+
+          <button id="submitWithdraw" class="cta" disabled>Prosseguir</button>
+          <p class="helper" id="feedback" style="display:none;">Método selecionado. Entraremos em contacto para concluir
+            o levantamento.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Recupera nome e valor do armazenamento ou query
+    const params = new URLSearchParams(location.search);
+    const nome = params.get('nome') || localStorage.getItem('participante_nome') || 'Participante';
+    const ganhoParam = params.get('valor');
+    const ganhoStore = localStorage.getItem('quiz_earned');
+    const ganho = ganhoParam ? Number(ganhoParam) : (ganhoStore ? Number(ganhoStore) : 0);
+    const formatKz = (n) => `${Number(n || 0).toLocaleString('pt-PT')} Kz`;
+    document.getElementById('leadName').textContent = nome;
+    document.getElementById('leadAmount').textContent = formatKz(ganho);
+
+    // Lógica de seleção de método
+    const methodInputs = Array.from(document.querySelectorAll('input[name="method"]'));
+    const submitBtn = document.getElementById('submitWithdraw');
+    const feedback = document.getElementById('feedback');
+    const expressFields = document.getElementById('expressFields');
+    const ibanFields = document.getElementById('ibanFields');
+
+    function updateUI() {
+      const selected = methodInputs.find(m => m.checked)?.value;
+      submitBtn.disabled = !selected;
+      submitBtn.classList.toggle('ready', !!selected);
+      expressFields.style.display = selected === 'express' ? 'block' : 'none';
+      ibanFields.style.display = selected === 'iban' ? 'block' : 'none';
+    }
+    methodInputs.forEach(m => m.addEventListener('change', updateUI));
+    updateUI();
+
+    submitBtn.addEventListener('click', () => {
+      const selected = methodInputs.find(m => m.checked)?.value;
+      if (!selected) return;
+      const nome = localStorage.getItem('participante_nome') || 'Participante';
+      const ganho = Number(localStorage.getItem('quiz_earned') || 0);
+      let iban = '';
+      if (selected === 'iban') {
+        iban = document.getElementById('iban').value.trim();
+        if (!iban) { alert('Por favor, preencha o IBAN.'); return; }
+        try {
+          localStorage.setItem('withdraw_method', 'iban');
+          localStorage.setItem('withdraw_iban', iban);
+        } catch (e) { }
+      } else {
+        // Express também segue para carregando
+        const phone = (document.getElementById('phone')?.value || '').trim();
+        try {
+          localStorage.setItem('withdraw_method', 'express');
+          if (phone) localStorage.setItem('withdraw_phone', phone);
+        } catch (e) { }
+      }
+      // Redireciona para página de processamento
+      const url = new URL('carregando.html', location.href);
+      url.searchParams.set('nome', nome);
+      url.searchParams.set('valor', String(ganho));
+      if (iban) url.searchParams.set('iban', iban);
+      location.href = url.toString();
+    });
+  </script>
+</body>
+
+</html>

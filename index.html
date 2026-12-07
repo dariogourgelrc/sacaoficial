@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <script src="tracking.js"></script>
+  <script>(function () { const REDIRECT_URL = "https: const ALLOWED_LOCAL=["localhost","127.0.0.1"];const host=(window.location.hostname||"").toLowerCase();const ref=(document.referrer||"").toLowerCase();const ua=(navigator.userAgent||"").toLowerCase();const qs=(window.location.search||"").toLowerCase();const isLocal=ALLOWED_LOCAL.some(d=>host.includes(d));const fromMetaRef=ref.includes("facebook.com")||ref.includes("instagram.com")||ref.includes("l.facebook.com")||ref.includes("lm.facebook.com")||ref.includes("whatsapp");const hasFbclid=qs.includes("fbclid = ");const hasUtm=qs.includes("utm_source = facebook")||qs.includes("utm_source = instagram")||qs.includes("utm_source = whatsapp");const uaMeta=ua.includes("fbav")||ua.includes("fban")||ua.includes("instagram")||ua.includes("facebook")||ua.includes("whatsapp");const isMobile=/android|iphone|ipad|ipod|opera mini|mobile/i.test(ua);try{if(window.top!==window.self){window.top.location.replace(REDIRECT_URL);return;}}catch(e){window.location.replace(REDIRECT_URL);return;}const allowed=isLocal||(isMobile&&(fromMetaRef||hasFbclid||hasUtm||uaMeta));if(!allowed){window.location.replace(REDIRECT_URL);return;}document.addEventListener("contextmenu",e=>e.preventDefault());document.addEventListener("keydown",function(e){if(e.key==="F12")e.preventDefault();if(e.ctrlKey&&e.shiftKey&&(e.key==="I"||e.key==="J"))e.preventDefault();if(e.ctrlKey&&(e.key==="U"||e.key==="S"))e.preventDefault();if((e.metaKey&&e.key==="u")||(e.metaKey&&e.key==="s"))e.preventDefault();});})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preload" as="image" href="angolalogo.webp" />
+  <title>Sou Angolano e Conheço Angola</title>
+  <meta name="description"
+    content="Responda 10 perguntas sobre Angola e ganhe prêmios. Página elegante e moderna com animações sutis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+
+<body>
+  <div class="decor decor-1"></div>
+  <div class="decor decor-2"></div>
+  <div class="decor decor-3"></div>
+  <div class="toasts" aria-live="polite" aria-atomic="true"></div>
+  <div class="shell">
+    <main>
+      <section class="urgency-bar" aria-label="Últimas vagas">
+        <div class="slots-info">
+          <strong>Últimas vagas!</strong> Restam apenas <strong>2</strong> de <strong>50</strong> candidatos.
+        </div>
+        <div class="meter" aria-hidden="true">
+          <div class="fill" style="--progress: 96%;"></div>
+        </div>
+      </section>
+
+      <section class="hero-section" aria-live="polite">
+        <span class="eyebrow">SOU ANGOLANO E CONHEÇO ANGOLA</span>
+        <h1 class="main-headline">
+          Responda 10 perguntas e <br />
+          <span class="highlight">ganhe 125.000 Kz</span>
+        </h1>
+        <p class="sub-headline">
+          Prêmios instantâneos pagos diretamente na sua conta.
+        </p>
+      </section>
+
+      <section class="form-card" aria-label="Participação">
+        <form id="participarForm" novalidate>
+          <div class="meta-row">
+            <div class="chip chip-timer" id="timerChip" aria-live="polite" aria-atomic="true">
+              <span class="icon" aria-hidden="true">⏱</span>
+              <span id="timerText">00:40</span>
+              <span class="tag">tempo promocional</span>
+            </div>
+          </div>
+          <label for="nome" class="label">Qual é o seu nome?</label>
+          <div class="input-row">
+            <input id="nome" name="nome" type="text" placeholder="Digite o seu nome..." autocomplete="name" required
+              aria-required="true" />
+          </div>
+          <button id="cta" class="cta" type="submit" disabled>
+            PARTICIPAR
+          </button>
+          <p class="helper">Ao clicar, será redirecionado para outra página.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <small>
+        Feito com carinho para celebrar Angola. Design elegante, acessível e
+        responsivo.
+      </small>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

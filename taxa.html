@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <script src="tracking.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taxa de Levantamento – Sou Angolano e Conheço Angola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="shell" style="place-items:center; padding-top:24px; padding-bottom:24px;">
+    <main class="taxa-main" style="text-align:center; width:min(980px,100%);">
+      <section class="alert-box">
+        <h2>⚠️ ALERTA: SALDO BLOQUEADO ⚠️</h2>
+        <p>A sua vitória de <strong id="alertPrize">0 Kz</strong> está em verificação e foi <strong>temporariamente
+            bloqueada!</strong></p>
+        <p style="font-size: 13px; margin-top: 5px; color: #ff8f6b;">⚠️ Não feche a página senão perdes o valor!</p>
+      </section>
+
+      <section class="form-card">
+        <div style="display:grid; gap:14px; text-align:left;">
+          <div style="text-align:center;">
+            <span class="kyc-badge">Taxa de verificação KYC</span>
+            <h2 class="vsl-headline" style="margin-top:14px;">O que é esta taxa e por que ela existe?</h2>
+            <p style="margin:0 auto; max-width:680px; color:var(--muted); line-height:1.55;">
+              KYC significa <strong>Conheça o seu Cliente</strong>. É a confirmação da identidade necessária para validar o seu pedido de levantamento. Esta equipe realiza a análise dos dados e documentos, verifica possíveis inconsistências e autoriza a continuidade do pagamento.
+            </p>
+          </div>
+
+          <div class="vsl-frame">
+            <vturb-smartplayer id="vid-6b160c8589d80b58ef39ab64"
+              style="display: block; margin: 0 auto; width: 100%; max-width: 400px;">
+              <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 133.33333333333331% 0 0; z-index: 0; background-color: black;"></div>
+            </vturb-smartplayer>
+            <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/b598d687-e43d-458e-84e6-07c99f691764/players/6b160c8589d80b58ef39ab64/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+          </div>
+
+          <div id="delayedKycContent" style="display:none; gap:14px;">
+            <section class="kyc-fee-card" aria-label="Detalhes da taxa KYC">
+              <div>
+                <span class="kyc-fee-label">Taxa única de KYC</span>
+                <strong id="kycFee">3.800 Kz</strong>
+              </div>
+              <p>Pagamento destinado à remuneração da equipe responsável pela análise e validação da sua identidade.</p>
+            </section>
+
+            <div class="kyc-steps" aria-label="Como funciona a verificação">
+              <div class="kyc-step">
+                <span>1</span>
+                <p><strong>Pague a taxa KYC</strong> para solicitar a análise da sua identidade.</p>
+              </div>
+              <div class="kyc-step">
+                <span>2</span>
+                <p><strong>A equipe verifica</strong> os dados e documentos recebidos no processo seguro.</p>
+              </div>
+              <div class="kyc-step">
+                <span>3</span>
+                <p><strong>Libere o levantamento</strong> após a confirmação da verificação.</p>
+              </div>
+            </div>
+
+            <button id="delayedPayBtn" class="delayed-btn" type="button">
+              PAGAR TAXA KYC DE 3.800 KZ
+            </button>
+            <p class="kyc-security-note">
+              A taxa KYC cobre o trabalho operacional da verificação. Ela não substitui outras taxas ou condições informadas no processo.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="paymentMethodModal" class="payment-modal" aria-hidden="true">
+    <section class="payment-modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle"
+      aria-describedby="paymentModalDescription">
+      <button id="closePaymentModal" class="payment-modal-close" type="button" aria-label="Fechar">×</button>
+      <h2 id="paymentModalTitle">Selecione o método de pagamento</h2>
+      <p id="paymentModalDescription">Escolha uma das opções para pagar a taxa KYC de <strong>3.800 Kz</strong>.</p>
+
+      <div class="payment-method-options">
+        <a class="payment-method-option" href="https://empirecheckout.lovable.app/checkout/pe8a9y9fmk"
+          target="_blank" rel="noopener"
+          data-payment-method="multicaixa-express">
+          <img src="images-2.png" alt="" />
+          <span>Multicaixa Express</span>
+        </a>
+        <a class="payment-method-option" href="https://empirecheckout.lovable.app/checkout/pe8a9y9fmk"
+          target="_blank" rel="noopener" data-payment-method="referencia">
+          <img src="images-3.png" alt="" />
+          <span>Pagamento por referência</span>
+        </a>
+      </div>
+
+      <p id="paymentMethodStatus" class="payment-method-status" role="status" aria-live="polite">
+        Selecione um método para continuar.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(location.search);
+    const valor = Number(p.get('valor') || localStorage.getItem('quiz_earned') || 0);
+    const fee = 3800; // taxa fixa
+    const formatKz = (n) => `${Number(n || 0).toLocaleString('pt-PT')} Kz`;
+
+    document.getElementById('alertPrize').textContent = formatKz(valor);
+    document.getElementById('kycFee').textContent = formatKz(fee);
+
+    setTimeout(() => {
+      document.getElementById('delayedKycContent').style.setProperty('display', 'grid', 'important');
+    }, 63000);
+
+    const paymentModal = document.getElementById('paymentMethodModal');
+    const paymentStatus = document.getElementById('paymentMethodStatus');
+    const closePaymentModal = () => {
+      paymentModal.classList.remove('is-open');
+      paymentModal.setAttribute('aria-hidden', 'true');
+      document.getElementById('delayedPayBtn').focus();
+    };
+
+    document.getElementById('delayedPayBtn').addEventListener('click', () => {
+      paymentModal.classList.add('is-open');
+      paymentModal.setAttribute('aria-hidden', 'false');
+      document.getElementById('closePaymentModal').focus();
+    });
+
+    document.getElementById('closePaymentModal').addEventListener('click', closePaymentModal);
+    paymentModal.addEventListener('click', (event) => {
+      if (event.target === paymentModal) closePaymentModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && paymentModal.classList.contains('is-open')) {
+        closePaymentModal();
+      }
+    });
+
+    document.querySelectorAll('.payment-method-option').forEach((option) => {
+      option.addEventListener('click', () => {
+        const method = option.dataset.paymentMethod;
+        const label = method === 'multicaixa-express' ? 'Multicaixa Express' : 'Pagamento por referência';
+        document.querySelectorAll('.payment-method-option').forEach((item) => {
+          item.classList.toggle('is-selected', item === option);
+        });
+        paymentStatus.textContent = `Abrindo o pagamento por ${label}.`;
+      });
+    });
+  </script>
+</body>
+
+</html>
